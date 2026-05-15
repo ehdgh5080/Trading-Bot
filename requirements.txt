@@ -1,0 +1,49 @@
+# Gate.io 자율 트레이딩 봇
+
+BTC/ETH/SOL 상시 감시 + 알트코인 스크리닝 기반 자율 선물 자동매매 봇
+
+## 구조
+```
+gateio-bot/
+├── config.py         # API 키 및 설정값
+├── screener.py       # 전체 코인 스크리닝
+├── analyzer.py       # 시장 국면 분석 + 신호 생성
+├── risk_manager.py   # 리스크 관리
+├── executor.py       # 주문 실행
+├── notifier.py       # 텔레그램 알림
+├── main.py           # 메인 루프
+└── requirements.txt  # 필요 라이브러리
+```
+
+## 설치 순서
+
+### 1. Python 설치
+https://python.org 에서 Python 3.11 이상 설치
+
+### 2. 라이브러리 설치
+```bash
+pip install -r requirements.txt
+```
+
+### 3. API 키 설정
+`config.py` 파일 열어서 아래 항목 입력:
+- GATE_API_KEY
+- GATE_API_SECRET
+- TELEGRAM_BOT_TOKEN (선택)
+- TELEGRAM_CHAT_ID (선택)
+
+### 4. 실행
+```bash
+python main.py
+```
+
+## 전략 개요
+- **TRENDING 국면**: EMA 크로스 + MACD 방향으로 파동 추종
+- **RANGING 국면**: RSI 극단값 + 볼린저밴드 이탈 복귀
+- **ACCUMULATION 국면**: 거래량 급등 + OI 증가 → 스윙 진입
+- **VOLATILE 국면**: 포지션 축소 또는 진입 보류
+
+## 리스크 설정 (config.py에서 조정)
+- 1회 최대 손실: 자본의 2%
+- 일일 최대 손실: 자본의 6% (도달 시 봇 자동 정지)
+- 기본 레버리지: 20배
